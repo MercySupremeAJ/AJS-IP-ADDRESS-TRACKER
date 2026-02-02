@@ -1,0 +1,144 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Rubik", sans-serif;
+    color: #f8f8f8;
+    background-color: #f0f0f0;
+}
+
+.app {
+    /* Main container */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    /* Header section */
+    padding: 24px 24px 120px;
+    background: url("../images/pattern-bg-mobile.png") no-repeat center / cover;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.title {
+    margin: 0 0 24px;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.search-form {
+    display: flex;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #ffffff;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    outline: none;
+}
+
+.search-button {
+    width: 56px;
+    border: none;
+    background-color: hsl(0, 0%, 17%);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-button:hover {
+    background-color: hsl(0, 0%, 25%);
+}
+
+.results {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    display: grid;
+    gap: 16px;
+}
+
+.result-item {
+    text-align: left;
+}
+
+.result-label {
+    margin: 0 0 8px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: hsl(209, 44%, 31%);
+    font-weight: 700;
+}
+
+.result-value {
+    margin: 0;
+    color: hsl(209, 44%, 31%);
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.map {
+    flex: 1;
+    min-height: 400px;
+    margin-top: -80px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+@media (min-width: 900px) {
+    .app-header {
+        padding: 32px 24px 140px;
+        background-image: url("../images/pattern-bg-desktop.png");
+    }
+
+    .title {
+        font-size: 32px;
+    }
+
+    .results {
+        grid-template-columns: repeat(4, 1fr);
+        text-align: left;
+    }
+
+    .result-item {
+        padding-right: 16px;
+        border-right: 3px solid #1E40AF;
+    }
+
+    .result-item:last-child {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .map {
+        margin-top: 100px;
+    }
+}
