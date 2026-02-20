@@ -10,8 +10,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="./CSS/style.css">
-
 
     <title>AJS IP ADDRESS TRACKER</title>
 </head>
@@ -19,30 +19,41 @@
 <body>
     <main class="app">
         <header class="app-header">
-            <h1 class="app-title">AJS IP Address Tracker</h1>
+            <div class="header-glow"></div>
+            <h1 class="app-title">
+                <i class="fas fa-satellite-dish title-icon"></i>
+                AJS IP Address Tracker
+            </h1>
+            <p class="app-subtitle">Discover the location behind any IP address or domain</p>
             <form class="search-form" id="search-form" autocomplete="off">
                 <input id="search-input" class="search-input" type="text"
                     placeholder="Search for any IP address or domain" aria-label="Search for any IP address or domain">
-                <button class="search-button" type="submit" aria-label="Search">
+                <button class="search-button" type="submit" aria-label="Search" id="search-button">
                     <img src="./images/icon-arrow.svg" alt="">
                 </button>
             </form>
-            <section class="results" aria-live="polite">
-                <div class="result-item">
-                    <p class="result-label">IP Address</p>
+            <section class="results" id="results-card" aria-live="polite">
+                <div class="result-item" style="--delay: 0">
+                    <p class="result-label"><i class="fas fa-network-wired"></i> IP Address</p>
                     <p class="result-value" id="ip-address">--</p>
                 </div>
-                <div class="result-item">
-                    <p class="result-label">Location</p>
+                <div class="result-item" style="--delay: 1">
+                    <p class="result-label"><i class="fas fa-map-marker-alt"></i> Location</p>
                     <p class="result-value" id="location">--</p>
                 </div>
-                <div class="result-item">
-                    <p class="result-label">Timezone</p>
+                <div class="result-item" style="--delay: 2">
+                    <p class="result-label"><i class="fas fa-clock"></i> Timezone</p>
                     <p class="result-value" id="timezone">--</p>
                 </div>
-                <div class="result-item">
-                    <p class="result-label">ISP</p>
+                <div class="result-item" style="--delay: 3">
+                    <p class="result-label"><i class="fas fa-building"></i> ISP</p>
                     <p class="result-value" id="isp">--</p>
+                </div>
+
+                <!-- Loading overlay -->
+                <div class="loading-overlay" id="loading-overlay">
+                    <div class="spinner"></div>
+                    <span class="loading-text">Locating...</span>
                 </div>
             </section>
         </header>
@@ -50,8 +61,12 @@
         <div id="map" class="map" aria-label="IP location map"></div>
     </main>
 
+    <footer class="app-footer">
+        <p>Built with <i class="fas fa-heart heart-pulse"></i> by <span class="brand-text">AJS</span></p>
+    </footer>
+
     <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-    <script src="./js/app.js"></script>
+    <script src="./JS/app.js"></script>
 
 </body>
 
